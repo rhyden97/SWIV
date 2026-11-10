@@ -1,6 +1,6 @@
 # SWGVI · Ventas e inventario
 
-Sistema de gestión para una tienda de repuestos de automoción: punto de venta, inventario con punto de reorden, compras con recepción, auditoría 5S y reportes.
+Sistema de gestión para una ferretería: punto de venta, inventario con punto de reorden, compras con recepción, auditoría 5S y reportes.
 
 Esta es la **v2**: una SPA de portafolio que reescribe la v1 (Next.js + Supabase) como React + Vite + TypeScript, con una **API simulada explícita** para la demo y un backend real en Cloudflare Workers, D1 y R2.
 
@@ -124,13 +124,13 @@ El detalle completo y las reglas que el Worker debe conservar están en [`backen
 |---|---|
 | ![Reportes](docs/screenshots/reportes.png) | ![Pronósticos](docs/screenshots/pronosticos.png) |
 
-| Estado de error | Estado vacío |
+| Estado de error | Móvil (390 px) |
 |---|---|
-| ![Error](docs/screenshots/estado-error.png) | ![Vacío](docs/screenshots/estado-vacio.png) |
+| ![Error](docs/screenshots/estado-error.png) | ![Panel móvil](docs/screenshots/movil-panel.png) |
 
-| Móvil (390 px) |
+| Navegación móvil |
 |---|
-| ![POS móvil](docs/screenshots/movil-pos.png) |
+| ![Navegación móvil](docs/screenshots/movil-nav.png) |
 
 ## Backend real
 

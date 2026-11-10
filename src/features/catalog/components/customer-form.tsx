@@ -6,7 +6,6 @@ import type { z } from "zod";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -89,9 +88,6 @@ export function CustomerForm({
       <ResponsiveDialogContent className="sm:max-w-lg">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{customer ? "Editar cliente" : "Nuevo cliente"}</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>
-            El teléfono y el correo se validan antes de llegar al mock API.
-          </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
         <form noValidate onSubmit={submit} className="flex flex-col gap-4">

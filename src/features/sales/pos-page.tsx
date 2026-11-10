@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -30,7 +29,6 @@ export default function PosPage() {
   const [lines, setLines] = React.useState<CartLine[]>([]);
   const [customerId, setCustomerId] = React.useState("");
   const [metodo, setMetodo] = React.useState<PaymentMethod>("efectivo");
-  const [error, setError] = React.useState<string | null>(null);
   const [receipt, setReceipt] = React.useState<Sale | null>(null);
 
   const deferredQuery = useDebouncedValue(query, 250);
@@ -42,7 +40,6 @@ export default function PosPage() {
     lines.find((line) => line.product.id === productId)?.cantidad ?? 0;
 
   const add = (product: Product) => {
-    setError(null);
     setLines((current) => {
       const existing = current.find((line) => line.product.id === product.id);
       if (existing) {
@@ -78,11 +75,9 @@ export default function PosPage() {
 
   const clear = () => {
     setLines([]);
-    setError(null);
   };
 
   const submit = async () => {
-    setError(null);
     try {
       const sale = await create.mutateAsync({
         clienteId: customerId,
@@ -98,10 +93,9 @@ export default function PosPage() {
       toast.success(`Venta ${sale.folio} registrada`);
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : "No se pudo registrar la venta";
-      setError(message);
-      if (isApiError(caught) && caught.status === 409) {
-        toast.error("Stock insuficiente", { description: message });
-      }
+      toast.error(isApiError(caught) && caught.status === 409 ? "Stock insuficiente" : "No se pudo registrar la venta", {
+        description: message,
+      });
     }
   };
 
@@ -109,8 +103,6 @@ export default function PosPage() {
     <div className="page">
       <PageHeader
         title="Punto de venta"
-        description="Catálogo en vivo, carrito y descuento de stock en la misma operación."
-        badge={<span className="eyebrow">mostrador</span>}
         secondaryActions={[
           {
             id: "historial",
@@ -148,7 +140,6 @@ export default function PosPage() {
           onClear={clear}
           onSubmit={() => void submit()}
           pending={create.isPending}
-          error={error}
         />
       </div>
 
@@ -164,12 +155,13 @@ export default function PosPage() {
               <CheckCircle2Icon className="size-5" aria-hidden="true" />
             </div>
             <ResponsiveDialogTitle>Venta registrada</ResponsiveDialogTitle>
-            <ResponsiveDialogDescription>
-              {receipt
-                ? `${receipt.folio} · ${receipt.clienteNombre} · ${formatCurrency(receipt.total)}`
-                : null}
-            </ResponsiveDialogDescription>
           </ResponsiveDialogHeader>
+
+          {receipt ? (
+            <p className="text-sm text-muted-foreground">
+              {receipt.folio} · {receipt.clienteNombre} · {formatCurrency(receipt.total)}
+            </p>
+          ) : null}
 
           <ResponsiveDialogFooter>
             <Button

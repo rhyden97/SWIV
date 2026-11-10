@@ -48,8 +48,6 @@ export default function AuditPage() {
     <div className="page">
       <PageHeader
         title="Auditoría 5S"
-        description="Inspecciones por área, evidencias y conteo cíclico con ajuste trazable."
-        badge={<span className="eyebrow">calidad</span>}
         primaryAction={
           canManage
             ? {

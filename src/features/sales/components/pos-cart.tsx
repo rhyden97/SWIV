@@ -1,9 +1,8 @@
-import { AlertCircleIcon, MinusIcon, PlusIcon, ShoppingCartIcon, Trash2Icon } from "lucide-react";
+import { MinusIcon, PlusIcon, ShoppingCartIcon, Trash2Icon } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { NativeSelect } from "@/components/app/native-select";
 import { PAYMENT_LABELS, type Customer, type PaymentMethod, type Product } from "@/lib/contracts";
 import { formatCurrency, formatNumber } from "@/lib/format";
@@ -28,7 +27,6 @@ export function PosCart({
   onClear,
   onSubmit,
   pending,
-  error,
 }: {
   lines: CartLine[];
   customers: Customer[];
@@ -41,7 +39,6 @@ export function PosCart({
   onClear: () => void;
   onSubmit: () => void;
   pending: boolean;
-  error: string | null;
 }) {
   const total = lines.reduce(
     (sum, line) => sum + line.product.precioVenta * line.cantidad,
@@ -182,13 +179,6 @@ export function PosCart({
             </span>
           </div>
         </div>
-
-        {error ? (
-          <Alert variant="destructive">
-            <AlertCircleIcon />
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        ) : null}
 
         <Button type="button" onClick={onSubmit} disabled={!ready} className="w-full">
           {pending ? "Registrando venta…" : "Confirmar venta"}

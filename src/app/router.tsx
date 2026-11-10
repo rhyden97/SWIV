@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createBrowserRouter, Navigate } from "react-router";
 
-import { AppLayout } from "@/app/app-layout";
+import { AppFrame } from "@/app/app-frame";
 import { GuestOnly, RequireAuth } from "@/app/guards";
 import { NotFound, RouteError } from "@/app/route-error";
 
@@ -40,7 +40,7 @@ export const router = createBrowserRouter([
     path: "/dashboard",
     element: (
       <RequireAuth>
-        <AppLayout />
+        <AppFrame />
       </RequireAuth>
     ),
     errorElement: <RouteError />,

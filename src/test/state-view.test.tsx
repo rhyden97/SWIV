@@ -11,8 +11,7 @@ describe("StateView", () => {
       </StateView>,
     );
 
-    expect(screen.getByText("No se pudieron cargar los datos")).toBeInTheDocument();
-    expect(screen.getByText("El servicio no responde")).toBeInTheDocument();
+    expect(screen.getByText("Datos no disponibles")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reintentar/i })).toBeInTheDocument();
     expect(screen.queryByText("contenido")).not.toBeInTheDocument();
   });

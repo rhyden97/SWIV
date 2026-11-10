@@ -2,28 +2,38 @@ import { z } from "zod";
 import { emailSchema, idSchema, isoDateTimeSchema, phoneSchema, roleSchema } from "./common";
 
 export const categoriaSchema = z.enum([
-  "baterias",
-  "frenos",
-  "lubricantes",
-  "filtros",
-  "encendido",
-  "suspension",
-  "accesorios",
+  "herramientas",
+  "electricidad",
+  "plomeria",
+  "pintura",
+  "fijaciones",
+  "construccion",
+  "jardin",
 ]);
 
 export type Categoria = z.infer<typeof categoriaSchema>;
 
 export const CATEGORIA_LABELS: Record<Categoria, string> = {
-  baterias: "Baterías",
-  frenos: "Frenos",
-  lubricantes: "Lubricantes",
-  filtros: "Filtros",
-  encendido: "Encendido",
-  suspension: "Suspensión",
-  accesorios: "Accesorios",
+  herramientas: "Herramientas",
+  electricidad: "Electricidad",
+  plomeria: "Plomería",
+  pintura: "Pintura",
+  fijaciones: "Fijaciones",
+  construccion: "Construcción",
+  jardin: "Jardín",
 };
 
-export const unidadSchema = z.enum(["unidad", "litro", "par", "juego"]);
+export const unidadSchema = z.enum([
+  "unidad",
+  "litro",
+  "kg",
+  "metro",
+  "rollo",
+  "bolsa",
+  "caja",
+  "par",
+  "juego",
+]);
 export type Unidad = z.infer<typeof unidadSchema>;
 
 export const abcSchema = z.enum(["A", "B", "C"]);

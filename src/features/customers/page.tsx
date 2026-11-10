@@ -95,8 +95,6 @@ export default function CustomersPage() {
     <div className="page">
       <PageHeader
         title="Clientes"
-        description="Cartera de mostrador y talleres con contacto y dirección."
-        badge={<span className="eyebrow">catálogo</span>}
         primaryAction={
           canManage
             ? {

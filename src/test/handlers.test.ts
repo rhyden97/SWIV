@@ -80,7 +80,7 @@ describe("validación con Zod", () => {
       body: {
         nombre: "Producto",
         sku: "sku en minúsculas",
-        categoria: "frenos",
+        categoria: "herramientas",
         stockActual: 1,
         stockMinimo: 1,
         precioVenta: 10,
@@ -118,7 +118,7 @@ describe("validación con Zod", () => {
         nombre: "Duplicado",
         descripcion: "",
         sku: existing.sku,
-        categoria: "frenos",
+        categoria: "herramientas",
         stockActual: 1,
         stockMinimo: 1,
         precioVenta: 10,

@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { NativeSelect } from "@/components/app/native-select";
 import { StateView } from "@/components/app/state-view";
 import { toast } from "@/components/ui/toast";
@@ -38,7 +37,6 @@ export default function NewPurchasePage() {
   const [entrega, setEntrega] = React.useState(toIsoDate(addDays(new Date(), 7)));
   const [notas, setNotas] = React.useState("");
   const [lines, setLines] = React.useState<Line[]>([newLine()]);
-  const [error, setError] = React.useState<string | null>(null);
 
   const productMap = React.useMemo(
     () => new Map((products.data ?? []).map((product) => [product.id, product])),
@@ -62,8 +60,6 @@ export default function NewPurchasePage() {
   };
 
   const submit = async () => {
-    setError(null);
-
     const candidate = {
       proveedorId,
       entregaEstimada: entrega,
@@ -79,7 +75,9 @@ export default function NewPurchasePage() {
 
     const parsed = purchaseInputSchema.safeParse(candidate);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Revisa los datos de la orden.");
+      toast.error("Revisa la orden", {
+        description: parsed.error.issues[0]?.message ?? "Hay campos sin completar.",
+      });
       return;
     }
 
@@ -88,11 +86,12 @@ export default function NewPurchasePage() {
       toast.success(`Orden ${order.folio} creada como borrador`);
       navigate("/dashboard/compras");
     } catch (caught) {
-      setError(
-        isApiError(caught) || caught instanceof Error
-          ? caught.message
-          : "No se pudo crear la orden",
-      );
+      toast.error("No se pudo crear la orden", {
+        description:
+          isApiError(caught) || caught instanceof Error
+            ? caught.message
+            : "Inténtalo de nuevo.",
+      });
     }
   };
 
@@ -100,7 +99,6 @@ export default function NewPurchasePage() {
     <div className="page">
       <PageHeader
         title="Nueva orden de compra"
-        description="La orden nace en borrador; el stock solo cambia al recibirla."
         secondaryActions={[
           {
             id: "volver",
@@ -286,13 +284,6 @@ export default function NewPurchasePage() {
                     {formatCurrency(total)}
                   </span>
                 </div>
-
-                {error ? (
-                  <Alert variant="destructive">
-                    <AlertTitle>No se pudo crear la orden</AlertTitle>
-                    <AlertDescription>{error}</AlertDescription>
-                  </Alert>
-                ) : null}
 
                 <Button
                   type="button"

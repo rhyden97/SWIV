@@ -1,14 +1,5 @@
 import * as React from "react";
 import { useNavigate } from "react-router";
-import {
-  AlertTriangleIcon,
-  BoxesIcon,
-  PackageIcon,
-  ReceiptTextIcon,
-  ShoppingCartIcon,
-  TrendingUpIcon,
-} from "lucide-react";
-
 import { KpiCard } from "@/components/blocks/dashboard/kpi-card";
 import { PageHeader } from "@/components/blocks/responsive/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,13 +23,10 @@ export default function DashboardPage() {
     <div className="page">
       <PageHeader
         title="Panel operativo"
-        description="Ventas, reposición y calidad del almacén en una sola lectura."
-        badge={<span className="eyebrow">últimos {days} días</span>}
         secondaryActions={[
           {
             id: "reportes",
             label: "Reportes",
-            icon: TrendingUpIcon,
             variant: "outline",
             onClick: () => navigate("/dashboard/reportes"),
           },
@@ -48,7 +36,6 @@ export default function DashboardPage() {
             ? {
                 id: "pos",
                 label: "Nueva venta",
-                icon: ReceiptTextIcon,
                 onClick: () => navigate("/dashboard/ventas/nueva"),
               }
             : undefined
@@ -82,19 +69,16 @@ export default function DashboardPage() {
                 delta={formatPercent(query.data.crecimientoVentas)}
                 trend={query.data.crecimientoVentas >= 0 ? "up" : "down"}
                 hint={`vs. ${formatCurrencyCompact(query.data.ventasMesAnterior)} del periodo anterior`}
-                icon={TrendingUpIcon}
               />
               <KpiCard
                 label="Ticket promedio"
                 value={formatCurrency(query.data.ticketPromedio)}
                 hint={`${formatNumber(query.data.serie.reduce((sum, point) => sum + point.ordenes, 0))} ventas registradas`}
-                icon={ReceiptTextIcon}
               />
               <KpiCard
                 label="Compras abiertas"
                 value={formatNumber(query.data.ordenesAbiertas)}
                 hint="borrador, enviadas y en tránsito"
-                icon={ShoppingCartIcon}
               />
               <KpiCard
                 label="Alertas de stock"
@@ -102,19 +86,16 @@ export default function DashboardPage() {
                 delta={`${query.data.agotados} agotados`}
                 trend={query.data.agotados > 0 ? "down" : "neutral"}
                 hint="bajo punto de reorden"
-                icon={AlertTriangleIcon}
               />
               <KpiCard
                 label="Valor inventario"
                 value={formatCurrencyCompact(query.data.valorInventario)}
                 hint="valuado a costo unitario"
-                icon={BoxesIcon}
               />
               <KpiCard
                 label="Productos"
                 value={formatNumber(query.data.productosActivos)}
-                hint="catálogo de repuestos"
-                icon={PackageIcon}
+                hint="catálogo de ferretería"
               />
             </div>
 

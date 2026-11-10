@@ -80,7 +80,6 @@ export default function PurchasesPage() {
     <div className="page">
       <PageHeader
         title="Compras"
-        description="Ciclo completo: borrador, envío, tránsito y recepción con actualización de costo."
         secondaryActions={[
           {
             id: "recepcion",

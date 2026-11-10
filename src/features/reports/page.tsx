@@ -1,5 +1,5 @@
 import * as React from "react";
-import { DownloadIcon, FileSpreadsheetIcon, ReceiptTextIcon, TrendingUpIcon } from "lucide-react";
+import { DownloadIcon, FileSpreadsheetIcon } from "lucide-react";
 
 import { PageHeader } from "@/components/blocks/responsive/page-header";
 import { KpiCard } from "@/components/blocks/dashboard/kpi-card";
@@ -30,8 +30,6 @@ export default function ReportsPage() {
     <div className="page">
       <PageHeader
         title="Reportes"
-        description="Corte por periodo, métodos de pago y productos que sostienen la venta."
-        badge={<span className="eyebrow">analítica</span>}
         extra={
           <div className="flex flex-wrap items-end gap-2">
             <label className="flex flex-col gap-1 text-xs text-muted-foreground">
@@ -87,7 +85,7 @@ export default function ReportsPage() {
         onRetry={() => void report.refetch()}
         skeleton={
           <div className="flex flex-col gap-3">
-            <div className="kpi-grid">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div className="h-24 animate-pulse rounded-lg border-[length:var(--border-width)] border-border bg-muted/40" />
               <div className="h-24 animate-pulse rounded-lg border-[length:var(--border-width)] border-border bg-muted/40" />
               <div className="h-24 animate-pulse rounded-lg border-[length:var(--border-width)] border-border bg-muted/40" />
@@ -98,30 +96,26 @@ export default function ReportsPage() {
       >
         {data ? (
           <>
-            <div className="kpi-grid">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <KpiCard
                 label="Total vendido"
                 value={formatCurrency(data.totalVendido)}
                 hint={`${formatNumber(data.ordenes)} órdenes`}
-                icon={TrendingUpIcon}
               />
               <KpiCard
                 label="Ticket promedio"
                 value={formatCurrency(data.ticketPromedio)}
                 hint="por venta registrada"
-                icon={ReceiptTextIcon}
               />
               <KpiCard
                 label="Top productos"
                 value={formatNumber(data.topProductos.length)}
                 hint="en el ranking del periodo"
-                icon={FileSpreadsheetIcon}
               />
               <KpiCard
                 label="Día más alto"
                 value={formatCurrency(Math.max(...data.porDia.map((point) => point.total), 0))}
                 hint="pico diario"
-                icon={TrendingUpIcon}
               />
             </div>
 

@@ -55,50 +55,58 @@ interface ProductSeed {
 }
 
 const PRODUCT_SEEDS: ProductSeed[] = [
-  { nombre: "Batería 75 Ah libre de mantenimiento", sku: "BAT-75AH-01", categoria: "baterias", stockActual: 8, stockMinimo: 4, precioVenta: 870, costoUnitario: 610, ubicacion: "A-01", clasificacionAbc: "A", descripcion: "12 V, 75 Ah, bornes estándar. Garantía 18 meses." },
-  { nombre: "Batería 90 Ah para camión", sku: "BAT-90AH-02", categoria: "baterias", stockActual: 3, stockMinimo: 3, precioVenta: 1240, costoUnitario: 880, ubicacion: "A-02", clasificacionAbc: "A", descripcion: "12 V, 90 Ah, placas reforzadas para flota pesada." },
-  { nombre: "Batería 45 Ah compacto", sku: "BAT-45AH-03", categoria: "baterias", stockActual: 0, stockMinimo: 4, precioVenta: 690, costoUnitario: 470, ubicacion: "A-03", clasificacionAbc: "B", descripcion: "12 V, 45 Ah para vehículos livianos." },
-  { nombre: "Pastillas de freno cerámicas", sku: "BRK-PAD-CER", categoria: "frenos", stockActual: 14, stockMinimo: 6, precioVenta: 320, costoUnitario: 190, ubicacion: "B-01", clasificacionAbc: "A", descripcion: "Juego delantero, baja generación de polvo." },
-  { nombre: "Disco de freno ventilado 280 mm", sku: "BRK-DIS-280", categoria: "frenos", stockActual: 6, stockMinimo: 4, precioVenta: 540, costoUnitario: 350, ubicacion: "B-02", clasificacionAbc: "B", descripcion: "Par de discos ventilados, 280 mm." },
-  { nombre: "Líquido de frenos DOT 4", sku: "BRK-DOT4-500", categoria: "frenos", stockActual: 22, stockMinimo: 10, precioVenta: 55, costoUnitario: 28, ubicacion: "B-03", clasificacionAbc: "C", descripcion: "Frasco de 500 ml, punto de ebullición 230 °C.", unidadMedida: "unidad" },
-  { nombre: "Aceite 5W-30 sintético 4 L", sku: "OIL-5W30-4L", categoria: "lubricantes", stockActual: 18, stockMinimo: 8, precioVenta: 285, costoUnitario: 190, ubicacion: "C-01", clasificacionAbc: "A", descripcion: "API SP, cambio extendido hasta 10 000 km.", unidadMedida: "litro" },
-  { nombre: "Aceite 10W-40 semisintético 4 L", sku: "OIL-10W40-4L", categoria: "lubricantes", stockActual: 11, stockMinimo: 8, precioVenta: 210, costoUnitario: 140, ubicacion: "C-02", clasificacionAbc: "B", descripcion: "API SN, uso mixto ciudad y carretera.", unidadMedida: "litro" },
-  { nombre: "Aceite ATF Dexron III 1 L", sku: "OIL-ATF-1L", categoria: "lubricantes", stockActual: 26, stockMinimo: 12, precioVenta: 75, costoUnitario: 42, ubicacion: "C-03", clasificacionAbc: "C", descripcion: "Para cajas automáticas y dirección hidráulica.", unidadMedida: "litro" },
-  { nombre: "Grasa multipropósito 1 kg", sku: "GRASA-MP-1KG", categoria: "lubricantes", stockActual: 9, stockMinimo: 6, precioVenta: 62, costoUnitario: 33, ubicacion: "C-04", clasificacionAbc: "C", descripcion: "Litio EP-2, resistente al agua.", unidadMedida: "unidad" },
-  { nombre: "Filtro de aceite", sku: "FLT-ACE-4967", categoria: "filtros", stockActual: 30, stockMinimo: 12, precioVenta: 42, costoUnitario: 21, ubicacion: "D-01", clasificacionAbc: "A", descripcion: "Rosca 3/4-16, válvula antidrenaje." },
-  { nombre: "Filtro de aire", sku: "FLT-AIR-82", categoria: "filtros", stockActual: 16, stockMinimo: 10, precioVenta: 68, costoUnitario: 36, ubicacion: "D-02", clasificacionAbc: "B", descripcion: "Panel de papel plisado, alto flujo." },
-  { nombre: "Filtro de combustible", sku: "FLT-COMB-72", categoria: "filtros", stockActual: 7, stockMinimo: 10, precioVenta: 95, costoUnitario: 54, ubicacion: "D-03", clasificacionAbc: "B", descripcion: "Línea de 8 mm con clip rápido." },
-  { nombre: "Bujía de iridio", sku: "BUJ-IRD-IX4", categoria: "encendido", stockActual: 24, stockMinimo: 12, precioVenta: 78, costoUnitario: 44, ubicacion: "E-01", clasificacionAbc: "B", descripcion: "Electrodo central de 0,6 mm, larga vida." },
-  { nombre: "Bujía de platino", sku: "BUJ-PLA-BKR6", categoria: "encendido", stockActual: 5, stockMinimo: 12, precioVenta: 46, costoUnitario: 24, ubicacion: "E-02", clasificacionAbc: "C", descripcion: "Equivalente BKR6EGP, 4 unidades." },
-  { nombre: "Bobina de encendido 12 V", sku: "BOB-12V-14", categoria: "encendido", stockActual: 4, stockMinimo: 3, precioVenta: 380, costoUnitario: 245, ubicacion: "E-03", clasificacionAbc: "B", descripcion: "Encendido directo, conector de 4 pines." },
-  { nombre: "Amortiguador delantero", sku: "AMO-DEL-COR", categoria: "suspension", stockActual: 6, stockMinimo: 4, precioVenta: 460, costoUnitario: 300, ubicacion: "F-01", clasificacionAbc: "B", descripcion: "Gas presurizado, par delantero." },
-  { nombre: "Rótula de suspensión", sku: "ROT-TER-01", categoria: "suspension", stockActual: 10, stockMinimo: 5, precioVenta: 180, costoUnitario: 105, ubicacion: "F-02", clasificacionAbc: "C", descripcion: "Terminal inferior, grasa de por vida." },
-  { nombre: "Buje de barra estabilizadora", sku: "BUJE-BAR-02", categoria: "suspension", stockActual: 18, stockMinimo: 8, precioVenta: 65, costoUnitario: 32, ubicacion: "F-03", clasificacionAbc: "C", descripcion: "Poliuretano, 22 mm, par." },
-  { nombre: "Limpiaparabrisas 20 pulgadas", sku: "LIMP-20IN", categoria: "accesorios", stockActual: 12, stockMinimo: 6, precioVenta: 45, costoUnitario: 22, ubicacion: "G-01", clasificacionAbc: "C", descripcion: "Goma de grafito, adaptador universal." },
-  { nombre: "Foco halógeno H4 55 W", sku: "FOCO-H4-55", categoria: "accesorios", stockActual: 0, stockMinimo: 6, precioVenta: 38, costoUnitario: 18, ubicacion: "G-02", clasificacionAbc: "C", descripcion: "Luz blanca 4300 K, par." },
-  { nombre: "Escobilla limpiaparabrisas 6 L", sku: "ESC-6L", categoria: "accesorios", stockActual: 5, stockMinimo: 4, precioVenta: 24, costoUnitario: 11, ubicacion: "G-03", clasificacionAbc: "C", descripcion: "Recambio para bomba de agua." },
+  { nombre: "Taladro percutor 650 W", sku: "HER-TAL-650", categoria: "herramientas", stockActual: 6, stockMinimo: 3, precioVenta: 620, costoUnitario: 410, ubicacion: "A-01", clasificacionAbc: "A", descripcion: "Mandril de 13 mm, velocidad variable y percusión." },
+  { nombre: "Juego de llaves combinadas 12 pzas", sku: "HER-LLA-12", categoria: "herramientas", stockActual: 9, stockMinimo: 4, precioVenta: 340, costoUnitario: 210, ubicacion: "A-02", clasificacionAbc: "A", descripcion: "Acero cromo-vanadio, medidas de 8 a 19 mm.", unidadMedida: "juego" },
+  { nombre: "Martillo carpintero 16 oz", sku: "HER-MAR-16", categoria: "herramientas", stockActual: 14, stockMinimo: 6, precioVenta: 85, costoUnitario: 48, ubicacion: "A-03", clasificacionAbc: "B", descripcion: "Mango de fibra de vidrio, cabeza forjada." },
+  { nombre: "Juego de destornilladores 6 pzas", sku: "HER-DES-06", categoria: "herramientas", stockActual: 11, stockMinimo: 6, precioVenta: 120, costoUnitario: 68, ubicacion: "A-04", clasificacionAbc: "B", descripcion: "Puntas plana y Phillips, mango bimaterial.", unidadMedida: "juego" },
+  { nombre: "Sierra circular 1400 W", sku: "HER-SIE-1400", categoria: "herramientas", stockActual: 2, stockMinimo: 2, precioVenta: 980, costoUnitario: 690, ubicacion: "A-05", clasificacionAbc: "B", descripcion: "Disco de 185 mm, guía paralela y bolsa de polvo." },
+  { nombre: "Cable THHN 12 AWG 100 m", sku: "ELE-CAB-12", categoria: "electricidad", stockActual: 8, stockMinimo: 4, precioVenta: 480, costoUnitario: 330, ubicacion: "B-01", clasificacionAbc: "A", descripcion: "Conductor de cobre, aislamiento PVC 600 V.", unidadMedida: "rollo" },
+  { nombre: "Interruptor simple 10 A", sku: "ELE-INT-10", categoria: "electricidad", stockActual: 30, stockMinimo: 12, precioVenta: 18, costoUnitario: 9, ubicacion: "B-02", clasificacionAbc: "C", descripcion: "Embutir, línea blanca, tornillos incluidos." },
+  { nombre: "Tomacorriente doble 10 A", sku: "ELE-TOM-10", categoria: "electricidad", stockActual: 0, stockMinimo: 10, precioVenta: 24, costoUnitario: 12, ubicacion: "B-03", clasificacionAbc: "C", descripcion: "Doble polo, compatible con enchufe plano." },
+  { nombre: "Foco LED 9 W E27", sku: "ELE-LED-09", categoria: "electricidad", stockActual: 40, stockMinimo: 15, precioVenta: 22, costoUnitario: 11, ubicacion: "B-04", clasificacionAbc: "C", descripcion: "Luz fría 6500 K, 806 lúmenes." },
+  { nombre: "Cinta aislante 19 mm", sku: "ELE-CIN-19", categoria: "electricidad", stockActual: 25, stockMinimo: 10, precioVenta: 8, costoUnitario: 4, ubicacion: "B-05", clasificacionAbc: "C", descripcion: "PVC, 10 m, resistente a humedad." },
+  { nombre: "Breaker 2P 20 A", sku: "ELE-BRK-20", categoria: "electricidad", stockActual: 4, stockMinimo: 3, precioVenta: 95, costoUnitario: 58, ubicacion: "B-06", clasificacionAbc: "B", descripcion: "Riel DIN, curva C, 2 polos." },
+  { nombre: "Tubo PVC 1/2\" x 3 m", sku: "PLO-TUB-12", categoria: "plomeria", stockActual: 20, stockMinimo: 10, precioVenta: 32, costoUnitario: 18, ubicacion: "C-01", clasificacionAbc: "B", descripcion: "Presión 10, para agua fría." },
+  { nombre: "Codo PVC 90° 1/2\"", sku: "PLO-COD-12", categoria: "plomeria", stockActual: 35, stockMinimo: 15, precioVenta: 6, costoUnitario: 3, ubicacion: "C-02", clasificacionAbc: "C", descripcion: "Cemento-soldadura, rosca lisa." },
+  { nombre: "Llave de paso 1/2\"", sku: "PLO-LLA-12", categoria: "plomeria", stockActual: 9, stockMinimo: 5, precioVenta: 48, costoUnitario: 27, ubicacion: "C-03", clasificacionAbc: "C", descripcion: "Esfera de bronce, palanca." },
+  { nombre: "Silicona sanitaria 300 ml", sku: "PLO-SIL-300", categoria: "plomeria", stockActual: 12, stockMinimo: 6, precioVenta: 38, costoUnitario: 21, ubicacion: "C-04", clasificacionAbc: "C", descripcion: "Antihongos, secado rápido." },
+  { nombre: "Cinta de teflón 12 mm", sku: "PLO-TEF-12", categoria: "plomeria", stockActual: 40, stockMinimo: 15, precioVenta: 5, costoUnitario: 2, ubicacion: "C-05", clasificacionAbc: "C", descripcion: "Rollo de 10 m para uniones roscadas." },
+  { nombre: "Látex interior blanco 4 L", sku: "PIN-LAT-4L", categoria: "pintura", stockActual: 14, stockMinimo: 6, precioVenta: 210, costoUnitario: 135, ubicacion: "D-01", clasificacionAbc: "A", descripcion: "Acrílico lavable, rendimiento 40 m²." },
+  { nombre: "Esmalte sintético 1 L", sku: "PIN-ESM-1L", categoria: "pintura", stockActual: 10, stockMinimo: 5, precioVenta: 78, costoUnitario: 44, ubicacion: "D-02", clasificacionAbc: "B", descripcion: "Acabado brillante para metal y madera." },
+  { nombre: "Brocha 3 pulgadas", sku: "PIN-BRO-03", categoria: "pintura", stockActual: 18, stockMinimo: 8, precioVenta: 24, costoUnitario: 12, ubicacion: "D-03", clasificacionAbc: "C", descripcion: "Cerda sintética, mango de madera." },
+  { nombre: "Rodillo 9 pulgadas", sku: "PIN-ROD-09", categoria: "pintura", stockActual: 8, stockMinimo: 6, precioVenta: 35, costoUnitario: 19, ubicacion: "D-04", clasificacionAbc: "C", descripcion: "Felpa antigota con marco metálico." },
+  { nombre: "Thinner 1 L", sku: "PIN-THI-1L", categoria: "pintura", stockActual: 0, stockMinimo: 6, precioVenta: 28, costoUnitario: 15, ubicacion: "D-05", clasificacionAbc: "C", descripcion: "Diluyente para esmalte y laca.", unidadMedida: "litro" },
+  { nombre: "Clavos 2 pulgadas 1 kg", sku: "FIJ-CLA-2", categoria: "fijaciones", stockActual: 25, stockMinimo: 10, precioVenta: 18, costoUnitario: 9, ubicacion: "E-01", clasificacionAbc: "C", descripcion: "Acero galvanizado, cabeza plana.", unidadMedida: "kg" },
+  { nombre: "Tornillos autorroscantes 1\" x100", sku: "FIJ-TOR-100", categoria: "fijaciones", stockActual: 16, stockMinimo: 8, precioVenta: 22, costoUnitario: 11, ubicacion: "E-02", clasificacionAbc: "C", descripcion: "Cabeza hexagonal, punta broca.", unidadMedida: "caja" },
+  { nombre: "Tarugos 8 mm x50", sku: "FIJ-TAR-050", categoria: "fijaciones", stockActual: 12, stockMinimo: 6, precioVenta: 14, costoUnitario: 7, ubicacion: "E-03", clasificacionAbc: "C", descripcion: "Nylon, con tornillo incluido.", unidadMedida: "caja" },
+  { nombre: "Bisagra 3 pulgadas", sku: "FIJ-BIS-03", categoria: "fijaciones", stockActual: 30, stockMinimo: 12, precioVenta: 12, costoUnitario: 6, ubicacion: "E-04", clasificacionAbc: "C", descripcion: "Acero zincado, par con tornillos.", unidadMedida: "par" },
+  { nombre: "Candado 40 mm", sku: "FIJ-CAN-40", categoria: "fijaciones", stockActual: 7, stockMinimo: 4, precioVenta: 65, costoUnitario: 38, ubicacion: "E-05", clasificacionAbc: "B", descripcion: "Arco de acero, 3 llaves." },
+  { nombre: "Cemento Portland 50 kg", sku: "CON-CEM-50", categoria: "construccion", stockActual: 6, stockMinimo: 4, precioVenta: 58, costoUnitario: 46, ubicacion: "F-01", clasificacionAbc: "A", descripcion: "IP-30, uso estructural general.", unidadMedida: "bolsa" },
+  { nombre: "Yeso de construcción 25 kg", sku: "CON-YES-25", categoria: "construccion", stockActual: 4, stockMinimo: 3, precioVenta: 32, costoUnitario: 20, ubicacion: "F-02", clasificacionAbc: "B", descripcion: "Yeso cerámico de fraguado rápido.", unidadMedida: "bolsa" },
+  { nombre: "Manguera de jardín 15 m", sku: "JAR-MAN-15", categoria: "jardin", stockActual: 5, stockMinimo: 3, precioVenta: 95, costoUnitario: 55, ubicacion: "G-01", clasificacionAbc: "C", descripcion: "PVC reforzado, 1/2\", con conectores.", unidadMedida: "rollo" },
+  { nombre: "Semilla de césped 1 kg", sku: "JAR-SEM-1", categoria: "jardin", stockActual: 3, stockMinimo: 3, precioVenta: 42, costoUnitario: 24, ubicacion: "G-02", clasificacionAbc: "C", descripcion: "Mezcla resistente al clima de altura.", unidadMedida: "bolsa" },
 ];
 
 const CUSTOMERS = [
-  ["Taller Mecánico San Miguel", "777-10234", "taller.sanmiguel@correo.bo", "Av. Buenos Aires 214, La Paz"],
-  ["Transportes Illimani", "712-44512", "compras@transillimani.bo", "Zona El Alto, calle 6 N° 44"],
+  ["Constructora Illimani", "777-10234", "compras@constructoraillimani.bo", "Av. Buenos Aires 214, La Paz"],
+  ["Taller San Miguel", "712-44512", "taller.sanmiguel@correo.bo", "Zona El Alto, calle 6 N° 44"],
   ["María Quispe", "765-88301", "", "Villa Fátima, pasaje 3"],
   ["Jorge Fernández", "701-22994", "jorge.fernandez@correo.bo", "Sopocachi, Av. 6 de Agosto 1220"],
-  ["Auto Servicio Chuquisaca", "734-11009", "administracion@aschuquisaca.bo", "Av. Petrolera, km 3"],
+  ["Cooperativa El Progreso", "734-11009", "administracion@elprogreso.bo", "Av. Petrolera, km 3"],
   ["Lucía Mamani", "789-55123", "", "Zona Sur, calle 30"],
   ["Distribuidora El Tornillo", "722-66410", "ventas@eltornillo.bo", "Mercado Uyustus, pasillo 12"],
   ["Carlos Rojas", "744-90877", "carlos.rojas@correo.bo", "Alto Obrajes, calle 20"],
-  ["Flota Valles", "776-33021", "logistica@flotavalles.bo", "Carretera a Cochabamba, km 8"],
+  ["Condominio Los Álamos", "776-33021", "administracion@losalamos.bo", "Calacoto, calle 15"],
   ["Ana Belén Ortiz", "799-11245", "", "Miraflores, calle Tarapacá 88"],
 ] as const;
 
 const SUPPLIERS = [
-  ["Importadora Andina SRL", "Patricia Céspedes", "712-88990", "compras@andinaparts.bo", "Parque Industrial, Oruro", 12],
-  ["Baterías del Sur", "Nelson Arce", "734-55210", "ventas@bateriassur.bo", "Av. Villazón, La Paz", 5],
-  ["Lubricantes Altiplano", "Silvia Torrez", "705-44123", "pedidos@lubrialplano.bo", "El Alto, km 7", 3],
-  ["Repuestos Nippon", "Kenji Nakamura", "789-77001", "contacto@nipponrepuestos.bo", "Calle Japón 14, Santa Cruz", 15],
-  ["Frenos Bosch La Paz", "Mauricio Loza", "722-11664", "mauricio.loza@frenosbosch.bo", "Av. Arce 2360", 7],
-  ["Distribuidora Central Oruro", "Ruth Aguilar", "753-99004", "central@distriooruro.bo", "Oruro, calle Bolívar 33", 9],
+  ["Distribuidora El Constructor", "Patricia Céspedes", "712-88990", "compras@elconstructor.bo", "Parque Industrial, Oruro", 12],
+  ["Ferretería Central", "Nelson Arce", "734-55210", "ventas@ferreteriacentral.bo", "Av. Villazón, La Paz", 5],
+  ["Importadora Andina SRL", "Silvia Torrez", "705-44123", "pedidos@andinaparts.bo", "El Alto, km 7", 3],
+  ["Cementos del Altiplano", "Ruth Aguilar", "753-99004", "pedidos@cementosaltiplano.bo", "Viacha, carretera km 4", 9],
+  ["Pinturas Andinas", "Mauricio Loza", "722-11664", "mauricio.loza@pinturasandinas.bo", "Av. Arce 2360", 7],
+  ["Electro Sur", "Kenji Nakamura", "789-77001", "contacto@electrosur.bo", "Calle Japón 14, Santa Cruz", 15],
 ] as const;
 
 const USER_SEEDS: Array<[string, string, User["rol"], boolean]> = [
@@ -112,8 +120,8 @@ const USER_SEEDS: Array<[string, string, User["rol"], boolean]> = [
 
 const AREAS = [
   ["Recepción", "Descarga, verificación y etiquetado de mercadería.", "Marisol Chávez"],
-  ["Estantería A", "Baterías y productos de alto valor.", "Hernán Córdova"],
-  ["Estantería B", "Frenos, filtros y encendido.", "Marisol Chávez"],
+  ["Estantería A", "Herramientas eléctricas y productos de alto valor.", "Hernán Córdova"],
+  ["Estantería B", "Electricidad, plomería y fijaciones.", "Marisol Chávez"],
   ["Zona de despacho", "Pedidos listos para entrega y mostrador.", "Diego Terceros"],
 ] as const;
 
@@ -324,7 +332,7 @@ export function buildSeedDb(): InMemoryDb {
       puntaje: random.int(62, 98),
       observaciones: random.pick([
         "Pasillos despejados y señalización completa.",
-        "Falta rotular dos estantes de filtros.",
+        "Falta rotular dos estantes de fijaciones.",
         "Se detectó polvo acumulado en la parte superior de estanterías.",
         "Herramientas de conteo fuera de su lugar al cierre.",
         "Buen orden general; pendiente actualizar el tablero 5S.",
@@ -360,11 +368,11 @@ export function buildSeedDb(): InMemoryDb {
   });
 
   const lots: LotRecord[] = [
-    { id: "l_001", productoId: "p_009", lote: "L-ATF-2401", cantidad: 6, venceEn: daysAhead(18) },
-    { id: "l_002", productoId: "p_007", lote: "L-5W30-2402", cantidad: 8, venceEn: daysAhead(26) },
-    { id: "l_003", productoId: "p_006", lote: "L-DOT4-2403", cantidad: 12, venceEn: daysAhead(64) },
-    { id: "l_004", productoId: "p_008", lote: "L-10W40-2404", cantidad: 5, venceEn: daysAhead(88) },
-    { id: "l_005", productoId: "p_010", lote: "L-GRASA-2405", cantidad: 3, venceEn: daysAhead(140) },
+    { id: "l_001", productoId: "p_017", lote: "L-LATEX-2401", cantidad: 6, venceEn: daysAhead(18) },
+    { id: "l_002", productoId: "p_018", lote: "L-ESMALTE-2402", cantidad: 8, venceEn: daysAhead(26) },
+    { id: "l_003", productoId: "p_021", lote: "L-THINNER-2403", cantidad: 12, venceEn: daysAhead(64) },
+    { id: "l_004", productoId: "p_015", lote: "L-SILICONA-2404", cantidad: 5, venceEn: daysAhead(88) },
+    { id: "l_005", productoId: "p_030", lote: "L-CESPED-2405", cantidad: 3, venceEn: daysAhead(140) },
   ];
 
   const movements: Movement[] = Array.from({ length: 36 }, (_, index) => {

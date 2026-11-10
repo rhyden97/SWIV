@@ -5,7 +5,6 @@ import { PageHeader } from "@/components/blocks/responsive/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { NativeSelect } from "@/components/app/native-select";
 import { StateView } from "@/components/app/state-view";
 import { PurchaseStatusBadge } from "@/components/app/status-badge";
@@ -19,7 +18,6 @@ export default function ReceptionPage() {
 
   const [selectedId, setSelectedId] = React.useState("");
   const [quantities, setQuantities] = React.useState<Record<string, number>>({});
-  const [error, setError] = React.useState<string | null>(null);
 
   const receivable = (orders.data ?? []).filter(
     (order) => order.estado === "borrador" || order.estado === "enviada" || order.estado === "en_transito",
@@ -29,7 +27,6 @@ export default function ReceptionPage() {
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
-    setError(null);
     const target = receivable.find((item) => item.id === id);
     if (!target) {
       setQuantities({});
@@ -44,14 +41,13 @@ export default function ReceptionPage() {
 
   const submit = async () => {
     if (!order) return;
-    setError(null);
 
     const items = Object.entries(quantities)
       .filter(([, quantity]) => quantity > 0)
       .map(([productoId, cantidad]) => ({ productoId, cantidad }));
 
     if (items.length === 0) {
-      setError("Indica al menos una cantidad a recibir.");
+      toast.error("Indica al menos una cantidad a recibir.");
       return;
     }
 
@@ -65,7 +61,9 @@ export default function ReceptionPage() {
       setSelectedId("");
       setQuantities({});
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "No se pudo registrar la recepción");
+      toast.error("No se pudo registrar la recepción", {
+        description: caught instanceof Error ? caught.message : "Inténtalo de nuevo.",
+      });
     }
   };
 
@@ -75,7 +73,6 @@ export default function ReceptionPage() {
     <div className="page">
       <PageHeader
         title="Recepción de mercadería"
-        description="Recibe total o parcialmente. Cada unidad actualiza stock, costo y movimiento."
       />
 
       <StateView
@@ -163,13 +160,6 @@ export default function ReceptionPage() {
                       );
                     })}
                   </ul>
-
-                  {error ? (
-                    <Alert variant="destructive">
-                      <AlertTitle>No se pudo recibir</AlertTitle>
-                      <AlertDescription>{error}</AlertDescription>
-                    </Alert>
-                  ) : null}
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="text-sm text-muted-foreground">

@@ -9,7 +9,7 @@ export function downloadReceipt(sale: Sale): void {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
-  doc.text("SWGVI · Repuestos", 12, 16);
+  doc.text("SWGVI · Ferretería", 12, 16);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);

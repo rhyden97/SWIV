@@ -1,5 +1,3 @@
-import { CalendarClockIcon } from "lucide-react";
-
 import { formatDate, formatNumber } from "@/lib/format";
 import { ToneBadge } from "@/components/app/status-badge";
 import type { ExpiringLot } from "@/lib/contracts";
@@ -7,12 +5,9 @@ import type { ExpiringLot } from "@/lib/contracts";
 export function ExpiringPanel({ lots }: { lots: ExpiringLot[] }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="expiring-heading">
-      <div className="flex items-center gap-2">
-        <CalendarClockIcon className="size-4 text-primary" aria-hidden="true" />
-        <h2 id="expiring-heading" className="text-sm font-semibold text-foreground">
-          Lotes por vencer
-        </h2>
-      </div>
+      <h2 id="expiring-heading" className="text-sm font-semibold text-foreground">
+        Lotes por vencer
+      </h2>
 
       {lots.length === 0 ? (
         <p className="rounded-md border-[length:var(--border-width)] border-border bg-card px-3 py-6 text-center text-sm text-muted-foreground">

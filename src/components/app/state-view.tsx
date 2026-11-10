@@ -1,10 +1,11 @@
+import * as React from "react";
 import type { ReactNode } from "react";
-import { AlertCircleIcon, InboxIcon, RefreshCwIcon } from "lucide-react";
+import { InboxIcon } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/blocks/dashboard/empty-state";
+import { toast } from "@/components/ui/toast";
 
 export interface StateViewProps {
   isLoading?: boolean;
@@ -39,6 +40,16 @@ export function StateView({
   skeleton,
   children,
 }: StateViewProps) {
+  const lastError = React.useRef<unknown>(null);
+
+  React.useEffect(() => {
+    if (!error || lastError.current === error) return;
+    lastError.current = error;
+    toast.error("No se pudieron cargar los datos", {
+      description: errorMessage(error),
+    });
+  }, [error]);
+
   if (isLoading) {
     return (
       skeleton ?? (
@@ -54,25 +65,19 @@ export function StateView({
 
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertCircleIcon />
-        <AlertTitle>No se pudieron cargar los datos</AlertTitle>
-        <AlertDescription className="flex flex-col gap-3">
-          <span>{errorMessage(error)}</span>
-          {onRetry ? (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="w-fit"
-              onClick={onRetry}
-            >
-              <RefreshCwIcon data-icon="inline-start" />
-              Reintentar
-            </Button>
-          ) : null}
-        </AlertDescription>
-      </Alert>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-[length:var(--border-width)] border-border bg-muted/30 px-4 py-4">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <p className="text-sm font-medium text-foreground">Datos no disponibles</p>
+          <p className="text-sm text-muted-foreground">
+            Reintenta la carga. El detalle del error se muestra en un aviso.
+          </p>
+        </div>
+        {onRetry ? (
+          <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+            Reintentar
+          </Button>
+        ) : null}
+      </div>
     );
   }
 

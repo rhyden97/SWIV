@@ -109,8 +109,6 @@ export default function ForecastPage() {
     <div className="page">
       <PageHeader
         title="Pronósticos de demanda"
-        description="Media móvil de 7 días más tendencia reciente, calculada en TypeScript."
-        badge={<span className="eyebrow">sin modelos externos</span>}
       />
 
       <StateView

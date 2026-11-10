@@ -6,7 +6,6 @@ import type { z } from "zod";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -34,7 +33,7 @@ const DEFAULTS: FormValues = {
   nombre: "",
   descripcion: "",
   sku: "",
-  categoria: "baterias",
+  categoria: "herramientas",
   stockActual: 0,
   stockMinimo: 4,
   precioVenta: 0,
@@ -125,10 +124,6 @@ export function ProductForm({ open, onOpenChange, product, suppliers }: ProductF
           <ResponsiveDialogTitle>
             {isEdit ? "Editar producto" : "Nuevo producto"}
           </ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>
-            SKU y precio se validan en el cliente y en el mock API con el mismo
-            contrato Zod.
-          </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
         <form noValidate onSubmit={onSubmit} className="flex min-h-0 flex-col">
@@ -241,6 +236,11 @@ export function ProductForm({ open, onOpenChange, product, suppliers }: ProductF
                   <NativeSelect id="unidadMedida" {...form.register("unidadMedida")}>
                     <option value="unidad">Unidad</option>
                     <option value="litro">Litro</option>
+                    <option value="kg">Kilogramo</option>
+                    <option value="metro">Metro</option>
+                    <option value="rollo">Rollo</option>
+                    <option value="bolsa">Bolsa</option>
+                    <option value="caja">Caja</option>
                     <option value="par">Par</option>
                     <option value="juego">Juego</option>
                   </NativeSelect>

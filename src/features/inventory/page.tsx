@@ -154,7 +154,6 @@ export default function InventoryPage() {
     <div className="page">
       <PageHeader
         title="Inventario"
-        description="Catálogo con stock, punto de reorden y trazabilidad de movimientos."
         secondaryActions={
           canWrite(role, "compras")
             ? [

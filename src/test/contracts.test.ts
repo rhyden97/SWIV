@@ -7,10 +7,10 @@ import {
 } from "@/lib/contracts";
 
 const validProduct = {
-  nombre: "Filtro de aceite",
+  nombre: "Juego de llaves combinadas",
   descripcion: "",
-  sku: "FLT-ACE-01",
-  categoria: "filtros" as const,
+  sku: "HER-LLA-12",
+  categoria: "herramientas" as const,
   stockActual: 4,
   stockMinimo: 2,
   precioVenta: 42,
@@ -27,7 +27,7 @@ const validProduct = {
 describe("contratos de producto", () => {
   it("acepta un producto válido y aplica defaults", () => {
     const parsed = productInputSchema.parse(validProduct);
-    expect(parsed.sku).toBe("FLT-ACE-01");
+    expect(parsed.sku).toBe("HER-LLA-12");
     expect(parsed.activo).toBe(true);
   });
 

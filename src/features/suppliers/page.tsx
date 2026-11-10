@@ -98,7 +98,6 @@ export default function SuppliersPage() {
     <div className="page">
       <PageHeader
         title="Proveedores"
-        description="Fuentes de abastecimiento, contacto y tiempo de entrega."
         primaryAction={
           canManage
             ? {

@@ -6,7 +6,6 @@ import type { z } from "zod";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -95,9 +94,6 @@ export function SupplierForm({
           <ResponsiveDialogTitle>
             {supplier ? "Editar proveedor" : "Nuevo proveedor"}
           </ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>
-            El tiempo de entrega alimenta la fecha sugerida de las órdenes de compra.
-          </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
         <form noValidate onSubmit={submit} className="flex flex-col gap-4">

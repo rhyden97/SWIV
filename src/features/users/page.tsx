@@ -99,8 +99,6 @@ export default function UsersPage() {
     <div className="page">
       <PageHeader
         title="Usuarios y roles"
-        description="Cuentas del sistema con rol, estado y correo verificado."
-        badge={<span className="eyebrow">administración</span>}
         primaryAction={{
           id: "nuevo",
           label: "Nuevo usuario",

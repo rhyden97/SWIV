@@ -1,5 +1,3 @@
-import { AlertTriangleIcon, ArrowRightIcon, PackageXIcon } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SeverityBadge } from "@/components/app/status-badge";
@@ -16,12 +14,9 @@ export function AlertsPanel({
   return (
     <section className="flex flex-col gap-3" aria-labelledby="alerts-heading">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <AlertTriangleIcon className="size-4 text-warning" aria-hidden="true" />
-          <h2 id="alerts-heading" className="text-sm font-semibold text-foreground">
-            Reposición sugerida
-          </h2>
-        </div>
+        <h2 id="alerts-heading" className="text-sm font-semibold text-foreground">
+          Reposición sugerida
+        </h2>
         <span className="font-mono text-xs tabular-nums text-muted-foreground">
           {formatNumber(alerts.length)}
         </span>
@@ -38,9 +33,6 @@ export function AlertsPanel({
               key={alert.id}
               className="flex items-start gap-3 rounded-md border-[length:var(--border-width)] border-border bg-card px-3 py-2.5"
             >
-              <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded border-[length:var(--border-width)] border-border bg-muted/50 text-muted-foreground">
-                <PackageXIcon className="size-3.5" aria-hidden="true" />
-              </span>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="truncate text-sm font-medium text-foreground">
@@ -61,7 +53,6 @@ export function AlertsPanel({
       <Separator />
       <Button variant="ghost" size="sm" className="w-fit" onClick={onOpenInventory}>
         Ir a inventario
-        <ArrowRightIcon data-icon="inline-end" />
       </Button>
     </section>
   );

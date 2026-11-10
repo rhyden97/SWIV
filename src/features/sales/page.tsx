@@ -10,7 +10,6 @@ import { Separator } from "@/components/ui/separator";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@/components/ui/responsive-dialog";
@@ -114,7 +113,6 @@ export default function SalesPage() {
     <div className="page">
       <PageHeader
         title="Ventas"
-        description="Historial de mostrador con folio, método de pago y comprobante."
         primaryAction={
           canWrite(role, "ventas")
             ? {
@@ -160,9 +158,6 @@ export default function SalesPage() {
               <ReceiptTextIcon className="size-4 text-primary" aria-hidden="true" />
               Venta {detalle?.folio}
             </ResponsiveDialogTitle>
-            <ResponsiveDialogDescription>
-              {detalle ? `${detalle.clienteNombre} · ${formatDateTime(detalle.fecha)}` : null}
-            </ResponsiveDialogDescription>
           </ResponsiveDialogHeader>
 
           {detalle ? (

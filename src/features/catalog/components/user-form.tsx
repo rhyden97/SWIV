@@ -6,7 +6,6 @@ import type { z } from "zod";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -85,10 +84,6 @@ export function UserForm({
       <ResponsiveDialogContent className="sm:max-w-lg">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{user ? "Editar usuario" : "Nuevo usuario"}</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>
-            En la demo el rol define la experiencia; en el Worker real también define los
-            permisos del token.
-          </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
         <form noValidate onSubmit={submit} className="flex flex-col gap-4">

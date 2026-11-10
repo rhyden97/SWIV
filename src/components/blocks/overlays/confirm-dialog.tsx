@@ -1,8 +1,6 @@
 import * as React from "react"
-import { AlertCircleIcon } from "lucide-react"
-
 import { useIsDesktop } from "@/lib/use-media-query"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { toast } from "@/components/ui/toast"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -68,7 +66,6 @@ export function ConfirmDialog({
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
   const [typedText, setTypedText] = React.useState("")
   const [isPending, setIsPending] = React.useState(false)
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(null)
   const inputId = React.useId()
 
   const isControlled = controlledOpen !== undefined
@@ -82,7 +79,6 @@ export function ConfirmDialog({
     onOpenChange?.(nextOpen)
     if (!nextOpen) {
       setTypedText("")
-      setErrorMessage(null)
     }
   }
 
@@ -94,7 +90,6 @@ export function ConfirmDialog({
   const handleConfirm = async () => {
     if (!canConfirm) return
     setIsPending(true)
-    setErrorMessage(null)
     try {
       await onConfirm()
       setIsPending(false)
@@ -105,23 +100,15 @@ export function ConfirmDialog({
       setTypedText("")
     } catch (error) {
       setIsPending(false)
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Action could not be completed. Please try again."
-      )
+      toast.error("No se pudo completar la acción", {
+        description:
+          error instanceof Error ? error.message : "Inténtalo de nuevo.",
+      })
     }
   }
 
   const confirmationBody = (
     <>
-      {errorMessage ? (
-        <Alert variant="destructive">
-          <AlertCircleIcon />
-          <AlertDescription>{errorMessage}</AlertDescription>
-        </Alert>
-      ) : null}
-
       {requiresTypedConfirmation ? (
         <Field>
           <FieldLabel htmlFor={inputId}>

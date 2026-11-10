@@ -3,7 +3,6 @@ import * as React from "react";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogDescription,
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
@@ -12,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { NativeSelect } from "@/components/app/native-select";
 import { toast } from "@/components/ui/toast";
 import { useCreateAuditRecord } from "@/features/audit/api";
@@ -44,7 +42,6 @@ export function AuditForm({
   );
   const [observaciones, setObservaciones] = React.useState("");
   const [evidencia, setEvidencia] = React.useState<string | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (!open) return;
@@ -52,13 +49,11 @@ export function AuditForm({
     setScores(Object.fromEntries(CRITERIA.map((criterion) => [criterion.id, 16])));
     setObservaciones("");
     setEvidencia(null);
-    setError(null);
   }, [open, areas]);
 
   const total = Object.values(scores).reduce((sum, value) => sum + value, 0);
 
   const submit = async () => {
-    setError(null);
     const parsed = auditRecordInputSchema.safeParse({
       areaId,
       puntaje: total,
@@ -67,7 +62,9 @@ export function AuditForm({
     });
 
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Revisa los datos de la inspección.");
+      toast.error("Revisa la inspección", {
+        description: parsed.error.issues[0]?.message ?? "Hay campos sin completar.",
+      });
       return;
     }
 
@@ -76,11 +73,12 @@ export function AuditForm({
       toast.success(`Inspección registrada con ${total}/100`);
       onOpenChange(false);
     } catch (caught) {
-      setError(
-        isApiError(caught) || caught instanceof Error
-          ? caught.message
-          : "No se pudo registrar la inspección",
-      );
+      toast.error("No se pudo registrar la inspección", {
+        description:
+          isApiError(caught) || caught instanceof Error
+            ? caught.message
+            : "Inténtalo de nuevo.",
+      });
     }
   };
 
@@ -89,10 +87,6 @@ export function AuditForm({
       <ResponsiveDialogContent className="sm:max-w-xl">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>Nueva inspección 5S</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>
-            Cinco criterios, 20 puntos cada uno. El puntaje total es la suma y queda
-            asociado al área inspeccionada.
-          </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
         <form
@@ -182,16 +176,15 @@ export function AuditForm({
                       return;
                     }
                     if (file.size > 2 * 1024 * 1024) {
-                      setError("La evidencia no puede superar 2 MB.");
+                      toast.error("La evidencia no puede superar 2 MB.");
                       event.target.value = "";
                       return;
                     }
                     if (!file.type.startsWith("image/")) {
-                      setError("La evidencia debe ser una imagen.");
+                      toast.error("La evidencia debe ser una imagen.");
                       event.target.value = "";
                       return;
                     }
-                    setError(null);
                     setEvidencia(file.name);
                   }}
                 />
@@ -200,12 +193,6 @@ export function AuditForm({
                   Worker; aquí solo se registra el nombre.
                 </FieldDescription>
               </Field>
-
-              {error ? (
-                <Alert variant="destructive">
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
-              ) : null}
             </FieldGroup>
           </div>
 
