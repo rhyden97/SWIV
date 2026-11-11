@@ -32,7 +32,7 @@ function useDemoControlsState(): DemoControls {
   );
 }
 
-export function DemoPanel() {
+export function DemoPanel({ compact = false }: { compact?: boolean } = {}) {
   const controls = useDemoControlsState();
   const { role, login } = useAuth();
   const client = useQueryClient();
@@ -64,10 +64,17 @@ export function DemoPanel() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Button type="button" variant="outline" size="sm" />}
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size={compact ? "icon-sm" : "sm"}
+            aria-label="Abrir panel de demostración"
+          />
+        }
       >
-        <SlidersHorizontalIcon data-icon="inline-start" />
-        <span className="hidden sm:inline">Panel demo</span>
+        <SlidersHorizontalIcon data-icon={compact ? undefined : "inline-start"} />
+        {compact ? null : <span>Panel demo</span>}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(22rem,calc(100vw-2rem))] p-0">
         <div className="flex items-center gap-2 px-4 pt-4">

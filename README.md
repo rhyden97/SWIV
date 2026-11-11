@@ -124,6 +124,10 @@ El detalle completo y las reglas que el Worker debe conservar están en [`backen
 |---|---|
 | ![Reportes](docs/screenshots/reportes.png) | ![Pronósticos](docs/screenshots/pronosticos.png) |
 
+| Panel en modo oscuro |
+|---|
+| ![Panel oscuro](docs/screenshots/panel-oscuro.png) |
+
 | Estado de error | Móvil (390 px) |
 |---|---|
 | ![Error](docs/screenshots/estado-error.png) | ![Panel móvil](docs/screenshots/movil-panel.png) |

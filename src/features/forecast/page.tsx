@@ -78,6 +78,7 @@ function ForecastChart({ forecast }: { forecast: Forecast }) {
             fillOpacity={0.12}
             strokeWidth={2}
             connectNulls={false}
+            isAnimationActive={false}
           />
           <Line
             type="monotone"
@@ -88,6 +89,7 @@ function ForecastChart({ forecast }: { forecast: Forecast }) {
             strokeDasharray="5 4"
             dot={false}
             connectNulls={false}
+            isAnimationActive={false}
           />
         </ComposedChart>
       </ResponsiveContainer>

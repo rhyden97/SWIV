@@ -57,6 +57,7 @@ export function SalesChart({ data }: { data: SalesPoint[] }) {
             strokeWidth={2}
             fill="url(#sales-fill)"
             activeDot={{ r: 3 }}
+            isAnimationActive={false}
           />
         </AreaChart>
       </ResponsiveContainer>

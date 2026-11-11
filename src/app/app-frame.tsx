@@ -5,13 +5,13 @@ import {
   MenuIcon,
   MoonIcon,
   SettingsIcon,
-  SunIcon,
   UserIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -46,14 +46,22 @@ function initials(name: string): string {
 }
 
 function Wordmark({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <Link to="/dashboard" className="text-lg font-semibold tracking-[-0.04em] text-foreground">
+        SWGVI
+      </Link>
+    );
+  }
+
   return (
-    <Link to="/dashboard" className="flex items-baseline gap-2">
-      <span className="text-lg font-semibold tracking-[-0.03em] text-foreground">SWGVI</span>
-      {compact ? null : (
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-          Ferretería
-        </span>
-      )}
+    <Link to="/dashboard" className="flex flex-col gap-0.5">
+      <span className="text-xl font-semibold leading-none tracking-[-0.04em] text-foreground">
+        SWGVI
+      </span>
+      <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+        Ferretería
+      </span>
     </Link>
   );
 }
@@ -70,10 +78,10 @@ function NavList({
   const active = activeHrefForPath(pathname, sections);
 
   return (
-    <nav aria-label="Navegación principal" className="flex flex-col gap-7">
+    <nav aria-label="Navegación principal" className="flex flex-col gap-6">
       {sections.map((section) => (
-        <div key={section.id} className="flex flex-col gap-1.5">
-          <p className="px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+        <div key={section.id} className="flex flex-col gap-1">
+          <p className="mb-0.5 px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
             {section.label}
           </p>
           {section.links.map((link) => {
@@ -85,7 +93,7 @@ function NavList({
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm transition-colors",
+                  "rounded-md px-3 py-1.5 text-[13px] transition-colors",
                   isActive
                     ? "bg-foreground font-medium text-background"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -104,10 +112,14 @@ function NavList({
 function SessionMenu({
   name,
   role,
+  isDark,
+  onToggleTheme,
   onAction,
 }: {
   name: string;
   role: Role | null;
+  isDark: boolean;
+  onToggleTheme: () => void;
   onAction: (action: "profile" | "settings" | "logout") => void;
 }) {
   return (
@@ -116,7 +128,7 @@ function SessionMenu({
         render={
           <button
             type="button"
-            className="flex w-full items-center gap-2.5 rounded-md border-[length:var(--border-width)] border-border px-2 py-2 text-left transition-colors hover:bg-muted"
+            className="flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left transition-colors hover:bg-muted"
             aria-label="Menú de sesión"
           />
         }
@@ -134,7 +146,7 @@ function SessionMenu({
       <DropdownMenuContent align="start" side="top" className="w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-            Sesión demo
+            Sesión
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
@@ -144,6 +156,12 @@ function SessionMenu({
         <DropdownMenuItem onClick={() => onAction("settings")}>
           <SettingsIcon /> Ajustes
         </DropdownMenuItem>
+        <DropdownMenuCheckboxItem
+          checked={isDark}
+          onCheckedChange={() => onToggleTheme()}
+        >
+          <MoonIcon /> Modo oscuro
+        </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onClick={() => onAction("logout")}>
           <LogOutIcon /> Cerrar sesión
@@ -186,26 +204,28 @@ export function AppFrame() {
             <NavList sections={sections} pathname={location.pathname} />
           </div>
 
-          <div className="flex flex-col gap-3">
-            {IS_DEMO ? (
-              <p className="px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                Entorno demo · MSW
-              </p>
-            ) : null}
-            <div className="flex items-center gap-2 px-1">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={resolvedTheme === "dark" ? "Activar tema claro" : "Activar tema oscuro"}
-                onClick={toggleTheme}
-              >
-                {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
-              </Button>
-              <DemoPanel />
+          <div className="flex flex-col gap-3 border-t-[length:var(--border-width)] border-border pt-4">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    IS_DEMO ? "bg-primary" : "bg-success",
+                  )}
+                  aria-hidden="true"
+                />
+                {IS_DEMO ? "Entorno demo" : "API conectada"}
+              </span>
+              {IS_DEMO ? <DemoPanel compact /> : null}
             </div>
             {session ? (
-              <SessionMenu name={session.nombre} role={role} onAction={handleAction} />
+              <SessionMenu
+                name={session.nombre}
+                role={role}
+                isDark={resolvedTheme === "dark"}
+                onToggleTheme={toggleTheme}
+                onAction={handleAction}
+              />
             ) : null}
           </div>
         </aside>
@@ -259,26 +279,28 @@ export function AppFrame() {
           </SheetHeader>
           <Wordmark />
           <NavList sections={sections} pathname={location.pathname} onNavigate={() => setMobileOpen(false)} />
-          <div className="mt-auto flex flex-col gap-3">
-            {IS_DEMO ? (
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                Entorno demo · MSW
-              </p>
-            ) : null}
-            <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={resolvedTheme === "dark" ? "Activar tema claro" : "Activar tema oscuro"}
-                onClick={toggleTheme}
-              >
-                {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
-              </Button>
-              <DemoPanel />
+          <div className="mt-auto flex flex-col gap-3 border-t-[length:var(--border-width)] border-border pt-4">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    IS_DEMO ? "bg-primary" : "bg-success",
+                  )}
+                  aria-hidden="true"
+                />
+                {IS_DEMO ? "Entorno demo" : "API conectada"}
+              </span>
+              {IS_DEMO ? <DemoPanel compact /> : null}
             </div>
             {session ? (
-              <SessionMenu name={session.nombre} role={role} onAction={handleAction} />
+              <SessionMenu
+                name={session.nombre}
+                role={role}
+                isDark={resolvedTheme === "dark"}
+                onToggleTheme={toggleTheme}
+                onAction={handleAction}
+              />
             ) : null}
           </div>
         </SheetContent>
