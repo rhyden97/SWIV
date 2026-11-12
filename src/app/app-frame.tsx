@@ -5,13 +5,13 @@ import {
   MenuIcon,
   MoonIcon,
   SettingsIcon,
+  SunIcon,
   UserIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -156,12 +156,13 @@ function SessionMenu({
         <DropdownMenuItem onClick={() => onAction("settings")}>
           <SettingsIcon /> Ajustes
         </DropdownMenuItem>
-        <DropdownMenuCheckboxItem
-          checked={isDark}
-          onCheckedChange={() => onToggleTheme()}
-        >
-          <MoonIcon /> Modo oscuro
-        </DropdownMenuCheckboxItem>
+        <DropdownMenuItem onClick={onToggleTheme}>
+          {isDark ? <SunIcon /> : <MoonIcon />}
+          Modo oscuro
+          <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+            {isDark ? "Activo" : "Inactivo"}
+          </span>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onClick={() => onAction("logout")}>
           <LogOutIcon /> Cerrar sesión
@@ -198,7 +199,7 @@ export function AppFrame() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex min-h-screen w-full max-w-[1680px]">
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r-[length:var(--border-width)] border-border px-5 py-6 lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-[14.5rem] shrink-0 flex-col justify-between border-r-[length:var(--border-width)] border-border px-4 py-6 lg:flex">
           <div className="flex flex-col gap-10">
             <Wordmark />
             <NavList sections={sections} pathname={location.pathname} />
