@@ -1,0 +1,9 @@
+name = "swgvi"
+compatibility_date = "2026-01-01"
+
+# SPA estática: Workers Assets sirve `dist` y hace fallback a index.html
+# para las rutas del cliente (React Router).
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+html_handling = "auto-trailing-slash"

@@ -1742,7 +1742,7 @@ export function buildStandaloneSvg(
     options.resolvedColors ?? readComputedToneColors(tone)
   )
   const spec = getBackgroundSvgSpec(variant)
-  const idPrefix = `kanna-bg-${variant}`
+  const idPrefix = `swgvi-bg-${variant}`
 
   const renderNodeXml = (node: SvgNodeSpec): string => {
     switch (node.tag) {

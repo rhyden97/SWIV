@@ -190,9 +190,8 @@ export function AppFrame() {
       return;
     }
     toast.add({
-      title: "Disponible en el backend real",
-      description:
-        "La demo no expone edición de perfil ni ajustes de cuenta. El endpoint vive en el Worker documentado en backend/.",
+      title: "No disponible en la demo",
+      description: "Esta demo no incluye edición de perfil ni ajustes de cuenta.",
     });
   };
 
@@ -208,14 +207,8 @@ export function AppFrame() {
           <div className="flex flex-col gap-3 border-t-[length:var(--border-width)] border-border pt-4">
             <div className="flex items-center justify-between gap-2 px-1">
               <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    IS_DEMO ? "bg-primary" : "bg-success",
-                  )}
-                  aria-hidden="true"
-                />
-                {IS_DEMO ? "Entorno demo" : "API conectada"}
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Entorno demo
               </span>
               {IS_DEMO ? <DemoPanel compact /> : null}
             </div>
@@ -283,14 +276,8 @@ export function AppFrame() {
           <div className="mt-auto flex flex-col gap-3 border-t-[length:var(--border-width)] border-border pt-4">
             <div className="flex items-center justify-between gap-2 px-1">
               <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    IS_DEMO ? "bg-primary" : "bg-success",
-                  )}
-                  aria-hidden="true"
-                />
-                {IS_DEMO ? "Entorno demo" : "API conectada"}
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Entorno demo
               </span>
               {IS_DEMO ? <DemoPanel compact /> : null}
             </div>

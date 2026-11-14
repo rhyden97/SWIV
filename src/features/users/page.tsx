@@ -113,9 +113,8 @@ export default function UsersPage() {
       <div className="flex items-start gap-2 rounded-md border-[length:var(--border-width)] border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
         <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
         <p>
-          En esta demo el rol se elige en el panel de sesión. En producción, el Worker emite
-          el token y cada endpoint vuelve a validar el rol: los guards del cliente son solo
-          UX.
+          En esta demo el rol se elige en el panel de sesión. La capa de datos vuelve a
+          validar el rol en cada operación; los guards del cliente son solo UX.
         </p>
       </div>
 

@@ -4,8 +4,6 @@ import { logger } from "@/lib/logger";
 import { IS_DEMO } from "@/lib/env";
 import { ApiError } from "./error";
 
-const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "";
-
 let currentRole: Role | null = null;
 let currentToken: string | null = null;
 
@@ -38,7 +36,7 @@ async function request<T>(path: string, options: RequestOptions<T> = {}): Promis
 
   let response: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
+    response = await fetch(path, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),

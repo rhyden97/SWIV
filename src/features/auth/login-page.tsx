@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { BackgroundPattern } from "@/components/blocks/backgrounds/background-pattern";
 import { useAuth } from "@/lib/auth/auth-context";
 import { ROLE_DESCRIPTIONS, ROLE_LABELS, type Role } from "@/lib/contracts";
-import { IS_DEMO } from "@/lib/env";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
@@ -115,7 +114,7 @@ export default function LoginPage() {
         </Card>
 
         <p className="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-          {IS_DEMO ? "API simulada · MSW · sin datos reales" : "Worker real · D1 + R2 · JWT"}
+          Demo · datos de ejemplo · sin servicios externos
         </p>
       </div>
     </main>

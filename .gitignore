@@ -22,3 +22,6 @@ Thumbs.db
 *.h5
 __pycache__/
 *.py[cod]
+
+# Wrangler (assets deploy)
+/.wrangler/

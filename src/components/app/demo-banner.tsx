@@ -24,8 +24,8 @@ export function DemoBanner({ onReset, isResetting = false, className }: DemoBann
       <FlaskConicalIcon className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
       <p className="min-w-0 flex-1">
         <span className="font-medium text-foreground">Modo demostración.</span>{" "}
-        Los datos son sintéticos y los genera una API simulada en el navegador
-        (MSW). No hay conexión con Supabase ni con un backend real.
+        Los datos son sintéticos y se generan en el navegador (MSW). No hay
+        conexión con servicios externos.
       </p>
       {onReset ? (
         <Button

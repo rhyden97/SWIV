@@ -82,9 +82,7 @@ export function DemoPanel({ compact = false }: { compact?: boolean } = {}) {
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">Entorno de demostración</p>
             <p className="text-xs text-muted-foreground">
-              {IS_DEMO
-                ? "API simulada con MSW. Nada sale del navegador."
-                : "Conectado al Worker real. Los datos persisten en D1."}
+              API simulada con MSW. Nada sale del navegador.
             </p>
           </div>
         </div>

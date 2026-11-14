@@ -189,8 +189,8 @@ export function AuditForm({
                   }}
                 />
                 <FieldDescription>
-                  Validación local de tipo y tamaño. En producción la carga la resuelve el
-                  Worker; aquí solo se registra el nombre.
+                  Validación local de tipo y tamaño. La demo no sube archivos:
+                  solo se registra el nombre.
                 </FieldDescription>
               </Field>
             </FieldGroup>

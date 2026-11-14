@@ -15,7 +15,7 @@ export default defineConfig({
   },
   build: {
     // Las rutas pesadas (reportes, pronósticos, PDF) se cargan por lazy import.
-    // El chunk base incluye React, router, query y KannaUI.
+    // El chunk base incluye React, router, query y componentes de interfaz.
     chunkSizeWarningLimit: 900,
   },
 });

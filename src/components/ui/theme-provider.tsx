@@ -29,7 +29,7 @@ function getSystemTheme(): ResolvedTheme {
 }
 
 export function getThemeInitScript(
-  storageKey = "kanna-theme",
+  storageKey = "swgvi-theme",
   defaultTheme: ThemePreference = "system"
 ): string {
   return `(function(){try{var k=${JSON.stringify(storageKey)};var d=${JSON.stringify(defaultTheme)};var s=localStorage.getItem(k);var t=(s==="light"||s==="dark"||s==="system")?s:d;var r=t==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;var e=document.documentElement;e.classList.toggle("dark",r==="dark");e.style.colorScheme=r;}catch(_){}})();`
@@ -43,7 +43,7 @@ export const THEME_INIT_SCRIPT = getThemeInitScript()
  */
 export function ThemeProvider({
   defaultTheme = "system",
-  storageKey = "kanna-theme",
+  storageKey = "swgvi-theme",
   attribute = "class",
   children,
 }: ThemeProviderProps) {

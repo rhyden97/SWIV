@@ -149,7 +149,7 @@ export function BackgroundPattern({
 }: BackgroundPatternProps) {
   const rawId = React.useId()
   const idPrefix = React.useMemo(
-    () => `kanna-bg-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+    () => `swgvi-bg-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
     [rawId]
   )
 
